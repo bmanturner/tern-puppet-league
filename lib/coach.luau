@@ -27,7 +27,7 @@ end
 function coach.message(request: string): string?
 	local kind, hash = request:match("^(%a+)|(%x*)$")
 	if kind == "start" then
-		return "I just created this team. Read AGENTS.md and NOTES.md, then ask me how it should fight before you write any code."
+		return "I just created this team. Read AGENTS.md and NOTES.md. Find out what I know about the game first, explain what I need, then ask me how it should fight before you write any code."
 	elseif kind == "review" then
 		local match = if hash ~= "" and #(hash :: string) <= 32
 			then `the saved match \`{hash}.json\``

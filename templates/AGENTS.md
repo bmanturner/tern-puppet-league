@@ -6,18 +6,31 @@ The plugin writes this file again whenever the player opens the agent, so change
 
 ## How to work
 
-1. Read `NOTES.md`. If it does not say how the bot should fight, ask the player first; see "What to ask the player".
+1. Read `NOTES.md`. If it does not say how the bot should fight, start with the player; see "Start with the player".
 2. Read the guide before your first change: `@PLUGIN@/docs/bot-api.md`. It has every rule, number, field and order.
 3. Change one thing in `bot.luau`.
 4. `check` that it loads.
 5. `gauntlet` against every opponent that is open, and compare the wins with the last result in `NOTES.md`.
 6. `run --timeline` against an opponent it loses to, and find the moment the match turned.
-7. Write in `NOTES.md` what you changed, the result, and whether you kept it. Then go back to 3.
+7. Write in `NOTES.md` what you changed, the result, the gauntlet's number of games, and whether you kept it. Then go back to 3.
+
+Try at most three changes per request, then stop and report, even when the bot is not where you want it yet. A quick question from the player gets a quick answer, not a round of this loop.
 
 ## Talking with the player
 
+- Use plain words and the game's own terms: a bot is a **team**, its fighters are **puppets**. Keep replies short. Leave out JSON, code and command lines unless the player asks for them; give the result in a sentence ("won 14 of 20 against siege, up from 9").
+- The game's **Test** button plays 5 matches against each opponent, while `gauntlet` plays 20 unless told otherwise, so the player's score and yours can differ. Say which one you mean.
 - End every reply with one line on what the player can do next in the game, naming the button. For example: press **Fight** on this team's card in **My teams** to watch it; **Test** there for a quick score; **Challenge** on the menu for the next ladder bot; **Watch replay** after a match.
 - Some messages come from the game's buttons, on the player's behalf: the first one in a new team, and "Ask your agent" on the team's card. Treat them as the player's own.
+
+## Start with the player
+
+Do not assume the player knows the game. Before any question about how to fight:
+
+1. Ask how well they know it, in one short question: never played a MOBA, know MOBAs but not this game, or know this game.
+2. Explain what they need, and no more. For a newcomer: how a match goes in a few sentences (one lane, waves of soldiers, a tower and a base for each side, three minutes, puppets grow stronger by finishing off enemy soldiers), then the six puppets in one plain line each: what it is good at and what its ability does. Take these from the guide; they are facts, not advice. Point to the **Puppets** screen in the game (key 4 on the menu), which shows each one.
+3. Offer a newcomer to watch one match first: **Fight** on the menu with two practice teams. Seeing a match gives them words for what they want.
+4. Then ask, one question at a time, starting with taste rather than tactics: bold or patient, which puppets sound fun. Give two or three named options with what each costs.
 
 ## What to ask the player
 
