@@ -35,6 +35,8 @@ export type Io = {
 	-- Plays `games` matches between two bots, apart from the helper that runs the matches on screen.
 	-- `other` may be a beaten bot of the ladder.
 	run_test: (bot: string, other: string, games: number, cb: Answer) -> (),
+	-- Installs Puppet League again from `source`, which reloads the plugin; `done` hears of a failure.
+	update: (source: string, done: (ok: boolean, why: string) -> ()) -> (),
 	-- Draw every pane again; store every pane's state.
 	render: () -> (),
 	save: () -> (),
@@ -573,6 +575,28 @@ function app.new(io: Io)
 		test_stop = function()
 			io.post("/test/stop", {}, answer())
 		end,
+		changes = function()
+			if data.update then
+				io.open(data.update.changes)
+			end
+		end,
+		update = function()
+			local offer = data.update
+			if not offer or offer.running then
+				return
+			end
+			offer.running = true
+			notice = "Updating…"
+			-- Success reloads the plugin, which ends this one; only a failure comes back.
+			io.update(offer.source, function(ok, why)
+				offer.running = false
+				if not ok then
+					io.copy(`tern plugin install {offer.source} --force`)
+					notice = `The update did not run ({why}). Its command is on your clipboard: paste it in a terminal.`
+				end
+				io.render()
+			end)
+		end,
 		climb = function(state, value)
 			local picks = views.picks(state, data)
 			climb(state, picks.climber, tonumber(value), picks.screen)
@@ -778,6 +802,12 @@ function app.new(io: Io)
 				prefs = prefs,
 				foot = foot(),
 			}
+		end,
+
+		-- A newer version on GitHub, which the menu offers.
+		offer_update = function(offer: { version: string, changes: string, source: string })
+			data.update = { version = offer.version, changes = offer.changes, source = offer.source }
+			io.render()
 		end,
 
 		-- Every agent Tern runs, as `{ cwd, state }`; only live ones in the bots folder count here.

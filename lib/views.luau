@@ -34,6 +34,8 @@ export type Data = {
 	game: string,
 	testing: { path: string, code: string, wins: { number } }?,
 	climbs: Climbs,
+	-- A newer version on GitHub: its number, its changelog page, what installs it.
+	update: { version: string, changes: string, source: string, running: boolean? }?,
 }
 -- The last match against one of the ladder's bots. `code` and `game` tell the versions apart, as in a score.
 export type Try = { bot: string, code: string, game: string, hash: string, winner: number, tick: number }
@@ -187,6 +189,7 @@ function SCREENS.menu(_state, data, picks)
 		from = math.min(data.captured, data.beaten),
 		newest = newest, -- the last two puppets of the catalog
 		last = match ~= nil and match.state ~= "running",
+		update = if data.update then `Puppet League {data.update.version} is out` else nil,
 		items = {
 			next_step(data, climber),
 			{ event = "go", value = "fight", label = "Fight", note = "Any two teams" },

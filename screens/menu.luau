@@ -97,6 +97,12 @@ return {
 			capture, tick = showing, 0
 		end
 		w.el(ui, "sh.menu", parent, "div", "mn")
+		if view.update then
+			w.el(ui, "sh.update", "sh.menu", "div", "mn-update")
+			w.el(ui, "sh.update.words", "sh.update", "div", "mn-title", view.update)
+			w.button(ui, "sh.update.changes", "sh.update", "What's new", "sh-btn", "changes")
+			w.button(ui, "sh.update.go", "sh.update", "Update", "sh-btn mn-upgo", "update")
+		end
 		w.el(ui, "sh.scene", "sh.menu", "div", "mn-scene")
 		w.el(ui, "sh.probe", "sh.scene", "div", "bb-probe")
 		w.el(ui, "sh.probe2", "sh.probe", "div", "bb-probe2")

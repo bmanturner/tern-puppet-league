@@ -54,7 +54,7 @@ Puppet League is single-player for now: you play against bots, not other people 
 
 ## Requirements
 
-Tern 1.0.1 or newer, on macOS or Linux, 64-bit Intel, AMD or ARM (Apple silicon included). To update, run the install command with `--force`; your bots and ladder progress are kept.
+Tern 1.0.1 or newer, on macOS or Linux, 64-bit Intel, AMD or ARM (Apple silicon included). When a new version is out, the menu offers it: press **Update**. You can also run the install command with `--force`. Either way, your bots and ladder progress are kept. To find out, the game reads this repository's `plugin.toml` from GitHub at most once a day.
 
 <details>
 <summary>Where your bots live</summary>

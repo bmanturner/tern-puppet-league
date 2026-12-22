@@ -4,6 +4,7 @@
 
 local app = require("./lib/app")
 local helper = require("./lib/helper")
+local update = require("./lib/update")
 
 local LINUX = tern.runtime.os == "linux"
 
@@ -97,6 +98,22 @@ local game = app.new({
 			end
 		end)
 	end,
+	update = function(source, done)
+		-- The daemon's PATH may lack the `tern` command; these are where Tern puts it.
+		local cx, window = acting, acting_window
+		local home = tern.getenv("HOME") or ""
+		local path = `{tern.getenv("PATH") or "/usr/bin:/bin"}:/Applications/Tern.app/Contents/MacOS:{home}/.local/bin:/usr/local/bin:/opt/homebrew/bin`
+		tern.process.run(
+			{ "/usr/bin/env", "tern", "plugin", "install", source, "--force" },
+			{ env = { PATH = path }, timeout_ms = 180_000 },
+			function(result)
+				-- What follows still belongs to the pane that asked.
+				acting, acting_window = cx, window
+				local why = if result.timed_out then "it took too long" else result.stderr:match("[^\n]+") or "it failed"
+				done(result.status == 0, why)
+			end
+		)
+	end,
 	render = render,
 	save = function()
 		for _, cx in blocks do
@@ -117,6 +134,40 @@ end, function(status)
 end, function()
 	return next(blocks) ~= nil
 end)
+
+-- Offers a newer version, when this copy came from GitHub. GitHub is asked at most once a day.
+local function check_for_update()
+	local record = tern.plugin.dir .. "/.tern-origin.json"
+	if not tern.fs.exists(record) then
+		return
+	end
+	local ok, parsed = pcall(tern.json.decode, tern.fs.read(record))
+	local origin = if ok then update.origin(parsed) else nil
+	local own = update.version(tern.fs.read(tern.plugin.dir .. "/plugin.toml"))
+	if not (origin and own) then
+		return
+	end
+	local function offer(latest: string?)
+		if latest and update.newer(latest, own :: string) then
+			game.offer_update({ version = latest, changes = origin.changes, source = origin.source })
+		end
+	end
+	local known = tern.kv.get("update")
+	local now = os.time()
+	if type(known) == "table" and type(known.at) == "number" and now - known.at < update.EVERY then
+		offer(known.latest)
+		return
+	end
+	tern.fetch(origin.manifest, { timeout_ms = 15_000 }, function(result)
+		local latest = if result.status == 200 then update.version(result.body) else nil
+		-- Offline, try again at the next start; a private or moved repository answers 404 for a day.
+		if result.status == 200 or result.status == 404 then
+			tern.kv.set("update", { at = now, latest = latest })
+		end
+		offer(latest)
+	end)
+end
+check_for_update()
 
 -- The window half reports the running agents.
 tern.on("message", function(ev: HostMessage): any

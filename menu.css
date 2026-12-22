@@ -1,5 +1,8 @@
 /* The menu's layout. The scene's height is road.HEIGHT; its inks are in art.css. */
 .mn { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 1200px; margin: 0 auto; }
+.mn-update { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 8px 12px; border-left: 3px solid var(--bb-you); background: var(--l1); }
+.mn-update .mn-title { flex: 1 1 200px; }
+.mn-upgo { border-color: var(--bb-you); color: var(--bb-you); font-weight: 600; }
 .mn-scene { position: relative; width: 100%; height: 290px; min-width: 480px; overflow: hidden; border-radius: var(--r-ctl); }
 .mn-folk[data-hit="next"] { cursor: pointer; }
 .mn-words { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
