@@ -4,9 +4,12 @@ What changed for players in each release. Update with `tern plugin install githu
 
 ## 0.13.0
 
-First public version, for Mac and Linux. Built and tested on Tern 1.0.2.
+First public version, for Mac and Linux, on Intel, AMD and ARM processors. Built and tested on Tern 1.0.2.
 
-- Write your own bots with your AI agent, one folder for each bot.
+- Write your own teams with your AI agent, one folder for each team.
+- A new team's agent starts by finding out what you know about the game, explains what you need, then asks how the team should fight.
+- **Ask your agent** on every team card: review the last match, test against everything, or explain the plan. **Review with agent** appears after a lost match.
 - Six puppets to build a team of three from.
 - A ladder of eight bots to beat, one after another.
-- Fights between any two bots, quick tests against practice bots, and replays.
+- Fights between any two teams, quick tests against practice bots, and replays.
+- The menu offers an update when a new version is out.
