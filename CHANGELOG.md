@@ -2,6 +2,10 @@
 
 What changed for players in each release. Update with `tern plugin install github.com/bmanturner/tern-puppet-league --force`.
 
+## 0.13.1
+
+- **Open arena** opens the arena below the current pane instead of beside it.
+
 ## 0.13.0
 
 First public version, for Mac and Linux, on Intel, AMD and ARM processors. Built and tested on Tern 1.0.2.

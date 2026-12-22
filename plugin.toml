@@ -1,7 +1,7 @@
 schema = 1
 id = "tern-puppet-league"
 name = "Puppet League"
-version = "0.13.0"
+version = "0.13.1"
 description = "Coach an AI agent as it scripts your team of three puppets, and watch them fight in a Tern pane."
 service = "host.luau"
 window = "window.luau"

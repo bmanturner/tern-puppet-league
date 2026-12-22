@@ -11,7 +11,7 @@ tern.command({
 	id = "open",
 	title = "Puppet League: Open arena",
 	run = function(cx)
-		cx:new_block(ARENA, nil, "beside")
+		cx:new_block(ARENA, nil, "below")
 	end,
 })
 
