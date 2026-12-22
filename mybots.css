@@ -32,6 +32,8 @@
 .mb-working { color: var(--bb-heal); }
 .mb-waiting_input { color: var(--ansi3); }
 .mb-help { margin-top: 8px; }
+.mb-coach { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.mb-ask { padding: 2px 10px; font-size: 12px; }
 
 .mb-score { flex: none; width: 376px; max-width: 100%; }
 .mb-head { display: flex; gap: 10px; align-items: baseline; }

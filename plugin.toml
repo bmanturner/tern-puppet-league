@@ -24,6 +24,7 @@ modules = [
   "art/mountain.luau",
   "art/film.luau",
   "art/sprites.luau",
+  "lib/coach.luau",
   "screens/widgets.luau",
   "screens/menu.luau",
   "screens/puppets.luau",

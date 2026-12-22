@@ -3,6 +3,7 @@
 -- screen anew when its view changes.
 
 local botname = require("./botname")
+local coach = require("./coach")
 local examples = require("./examples")
 local puppets = require("./puppets")
 local ladder = require("./ladder")
@@ -362,7 +363,7 @@ local function opponent(data: Data, n: number, climber: Bot?): any
 	if climber and place ~= "locked" then
 		local label = if place == "won" then "Play again" else `Challenge {name}`
 		if stuck then
-			table.insert(buttons, { ev = "improve", value = climber.path, label = "Open agent" })
+			table.insert(buttons, { ev = "coach", value = coach.value("review", climber.path, last.hash), label = "Review with agent" })
 			label = "Try anyway"
 		end
 		table.insert(buttons, { ev = "climb", value = tostring(n), label = label })
@@ -692,7 +693,7 @@ local function result(match: any, data: Data): any
 	elseif mine and winner ~= 1 then
 		button("rematch", "Rematch", nil, "r")
 		button("watch", watch, match.hash, "w")
-		button("improve", "Open agent", match.files[1])
+		button("coach", "Review with agent", coach.value("review", match.files[1], match.hash))
 	else
 		button("watch", watch, match.hash, "w")
 		button("rematch", "Rematch", nil, "r")

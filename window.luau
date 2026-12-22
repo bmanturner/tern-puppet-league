@@ -3,6 +3,8 @@
 -- on the player's bots. Only this half sees agents and opens panes, so the host half asks for both
 -- by opening `tern-puppet-league://` links.
 
+local coach = require("./lib/coach")
+
 local ARENA = tern.plugin.id .. ".arena"
 
 tern.command({
@@ -36,11 +38,20 @@ local function is_arena(cx: WindowCx, pane: number?): boolean
 	return info ~= nil and info.kind == "plugin" and info.block == ARENA
 end
 
--- Shows the agent that already runs in `dir`, or opens one beside the arena `pane`.
-local function show_agent(cx: WindowCx, pane: number, dir: string)
+-- Shows the agent that already runs in `dir`, or opens one beside the arena `pane`, and gives it
+-- `say`, a message from the player, if there is one.
+local function show_agent(cx: WindowCx, pane: number, dir: string, say: string?)
 	for _, agent in cx.agents:list() do
 		if agent.state ~= "exited" and agent.cwd == dir then
 			cx.layout:focus(agent.pane)
+			if say then
+				local ok = pcall(function()
+					cx.agents:ask(agent.pane, say)
+				end)
+				if not ok then
+					cx:toast("error", "The message could not be sent", "Your agent may still have one waiting.")
+				end
+			end
 			return
 		end
 	end
@@ -48,12 +59,23 @@ local function show_agent(cx: WindowCx, pane: number, dir: string)
 	if type(command) ~= "string" or command == "" then
 		command = "omp"
 	end
-	local ok, opened = pcall(function()
+	local ok, opened = pcall(function(): number?
+		if say then
+			-- A new agent opens beside the focused pane; the message waits until it can take it.
+			cx.layout:focus(pane)
+			return cx.agents:start({ prompt = say, cwd = dir, command = command, how = "split" })
+		end
 		return cx.layout:split(pane, "right", { cwd = dir, command = command }, { focus = true })
 	end)
 	if not ok or opened == nil then
 		cx:toast("error", "The agent could not be opened", if ok then nil else tostring(opened))
 	end
+end
+
+local function decode(encoded: string): string
+	return (encoded:gsub("%%(%x%x)", function(hex: string): string
+		return string.char(tonumber(hex, 16) :: number)
+	end))
 end
 
 tern.route.link(function(link: LinkRequest, cx: WindowCx): RouteDecision?
@@ -65,17 +87,15 @@ tern.route.link(function(link: LinkRequest, cx: WindowCx): RouteDecision?
 		send_agents(cx)
 		return { handled = true }
 	end
-	local pane, encoded = request:match("^agent/(%d+)%?dir=(.+)$")
+	local pane, encoded, rest = request:match("^agent/(%d+)%?dir=([^&]+)(.*)$")
 	if pane and encoded then
+		local asked = rest:match("^&coach=(.+)$")
 		-- Any page or terminal can hold such a link; only one that names an open arena counts. A remote
 		-- host numbers its panes differently, so there the pane the link came from decides.
 		local named = tonumber(pane)
 		local arena = if is_arena(cx, named) then named elseif is_arena(cx, link.pane) then link.pane else nil
 		if arena then
-			local dir = encoded:gsub("%%(%x%x)", function(hex: string): string
-				return string.char(tonumber(hex, 16) :: number)
-			end)
-			show_agent(cx, arena, dir)
+			show_agent(cx, arena, decode(encoded), if asked then coach.message(decode(asked)) else nil)
 		else
 			cx:toast("error", "The agent could not be opened", "Its Puppet League pane is not in this window.")
 		end

@@ -67,11 +67,14 @@ local game = app.new({
 		local command = if LINUX then { "/usr/bin/env", "xdg-open", folder } else { "open", "-R", path }
 		tern.process.run(command, function() end)
 	end,
-	agent = function(dir)
-		local encoded = dir:gsub("[^%w%-%._~]", function(char: string): string
-			return string.format("%%%02X", char:byte())
-		end)
-		ask_window(`agent/{(acting :: BlockCx).pane}?dir={encoded}`)
+	agent = function(dir, request)
+		local function encode(text: string): string
+			return (text:gsub("[^%w%-%._~]", function(char: string): string
+				return string.format("%%%02X", char:byte())
+			end))
+		end
+		local message = if request then `&coach={encode(request)}` else ""
+		ask_window(`agent/{(acting :: BlockCx).pane}?dir={encode(dir)}{message}`)
 	end,
 	ask_agents = function()
 		ask_window("agents")

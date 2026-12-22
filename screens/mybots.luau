@@ -4,6 +4,7 @@
 
 local art = require("art")
 local camp = require("camp")
+local coach = require("coach")
 local scenery = require("scenery")
 local w = require("widgets")
 
@@ -20,6 +21,8 @@ local lit = {} -- the towers just won, still in their dust: { row =, tower =, at
 
 -- The card has no room for the longest name.
 local SHORT = { battering_ram = "ram" }
+-- The messages a card offers to send its agent: coach request kind, button label.
+local COACH = { { "review", "Last match" }, { "test", "Test all" }, { "plan", "The plan" } }
 
 local MORE = {
 	{ id = "edit", label = "Edit file" },
@@ -150,6 +153,14 @@ local function draw_card(ui, i, row)
 	w.button(ui, key .. ".test", key .. ".act", "Test", "sh-btn", row.test, row.path)
 	set_test(ui, i, row)
 	w.button(ui, key .. ".more", key .. ".act", "More", "sh-btn", "more", row.path)
+
+	-- Ways to talk to the agent, for players who do not know yet what to tell it.
+	local talk = key .. ".coach"
+	w.el(ui, talk, key, "div", "mb-coach")
+	w.el(ui, talk .. ".label", talk, "span", "sh-note", "Ask your agent:")
+	for _, ask in COACH do
+		w.button(ui, `{talk}.{ask[1]}`, talk, ask[2], "sh-btn mb-ask", "coach", coach.value(ask[1], row.path))
+	end
 end
 
 local function draw_rows(ui)

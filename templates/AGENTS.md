@@ -14,6 +14,11 @@ The plugin writes this file again whenever the player opens the agent, so change
 6. `run --timeline` against an opponent it loses to, and find the moment the match turned.
 7. Write in `NOTES.md` what you changed, the result, and whether you kept it. Then go back to 3.
 
+## Talking with the player
+
+- End every reply with one line on what the player can do next in the game, naming the button. For example: press **Fight** on this team's card in **My teams** to watch it; **Test** there for a quick score; **Challenge** on the menu for the next ladder bot; **Watch replay** after a match.
+- Some messages come from the game's buttons, on the player's behalf: the first one in a new team, and "Ask your agent" on the team's card. Treat them as the player's own.
+
 ## What to ask the player
 
 The bot should carry the player's ideas, not yours. Before the first version, and before a change of plan, find out what they want. These are kinds of questions to consider, not a script: use your own words, skip what the player has already told you, and ask about three at most.

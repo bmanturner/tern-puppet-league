@@ -23,6 +23,16 @@ tern plugin install github.com/bmanturner/tern-puppet-league
 - **Your agent writes the bot.** It's one small Luau file, with a [full guide](docs/bot-api.md) your agent reads on its own.
 - **The match decides who was right.** Each side gets a tower, a base and waves of soldiers. You win by breaking the enemy base.
 
+## Coaching your agent
+
+A new team's agent starts by asking how it should fight. After that, talk to it like a coach would:
+
+- **"We lost to wall. Watch the replay and tell me why."** The agent reads every hit and death of the saved match, then proposes a fix.
+- **"Test it against everything and tell me what changed."** It plays a gauntlet of matches and compares the score with the last version.
+- **"Explain the plan in plain words."** It sums up how the team plays and what it's least sure about.
+
+Each team's card in **My teams** has these as buttons under **Ask your agent**, and **Review with agent** appears after a lost match.
+
 ## Climb the ladder
 
 Eight opponents stand between you and the top, and their code is hidden. Beat one and you can practise against it as often as you like. Five open practice bots in [`bots/`](bots) are there to learn from and test against.

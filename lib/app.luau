@@ -3,6 +3,7 @@
 -- far the player is on the ladder. It reaches the outside only through `io`, so tests can run it.
 
 local botname = require("./botname")
+local coach = require("./coach")
 local ladder = require("./ladder")
 local scores = require("./scores")
 local views = require("./views")
@@ -26,9 +27,9 @@ export type Io = {
 	open: (path: string) -> (),
 	reveal: (path: string) -> (),
 	copy: (text: string) -> (),
-	-- Show the AI agent working in a folder, or open one; ask for the running agents, which arrive
-	-- through `agents`.
-	agent: (dir: string) -> (),
+	-- Show the AI agent working in a folder, or open one, and give it the message of a coach
+	-- `request` if there is one; ask for the running agents, which arrive through `agents`.
+	agent: (dir: string, request: string?) -> (),
 	ask_agents: () -> (),
 	random: (n: number) -> number, -- 1 to `n`
 	-- Plays `games` matches between two bots, apart from the helper that runs the matches on screen.
@@ -301,13 +302,13 @@ function app.new(io: Io)
 
 	-- Opens the agent in a bot folder. Its instructions name paths and rules of this plugin version,
 	-- so they are written again each time; the notes are the player's.
-	local function open_agent(dir: string)
+	local function open_agent(dir: string, request: string?)
 		from_template(dir, "AGENTS.md")
 		from_template(dir, "CLAUDE.md")
 		if not io.exists(dir .. "/NOTES.md") then
 			from_template(dir, "NOTES.md")
 		end
-		io.agent(dir)
+		io.agent(dir, request)
 	end
 
 	-- The entries of the bots folder.
@@ -327,7 +328,7 @@ function app.new(io: Io)
 		from_template(dir, "bot.luau")
 		state.drafts += 1
 		scan()
-		open_agent(dir)
+		open_agent(dir, coach.request("start"))
 	end
 
 	-- Whether the player's bot at `path` can be worked on now; one that is gone becomes the problem.
@@ -385,14 +386,14 @@ function app.new(io: Io)
 		end)
 	end
 
-	local function agent(state: views.State, path: string)
+	local function agent(state: views.State, path: string, request: string?)
 		if not present(state, path) then
 			return
 		end
 		local dir = botname.folder(path, own_dir)
 		if dir then
 			state.problem = nil
-			open_agent(dir)
+			open_agent(dir, request)
 			return
 		end
 		-- A loose file moves into a folder of its own first.
@@ -413,7 +414,7 @@ function app.new(io: Io)
 		local own = `{own_dir}/{name}`
 		io.mkdir(own)
 		move(state, path, own .. "/bot.luau", path, own .. "/bot.luau", function()
-			open_agent(own)
+			open_agent(own, request)
 		end)
 	end
 
@@ -623,10 +624,17 @@ function app.new(io: Io)
 			end
 		end,
 		new_bot = new_bot,
-		agent = agent,
-		-- The agent of the bot that just played. My teams says what is wrong when it cannot open.
-		improve = function(state, path)
-			agent(state, now_at(path))
+		agent = function(state, path)
+			agent(state, path)
+		end,
+		-- A message for the agent of a bot, which may have moved since it played. My teams says what
+		-- is wrong when the agent cannot open.
+		coach = function(state, value)
+			local request, path = coach.parse(value)
+			if not (request and path and coach.message(request)) then
+				return
+			end
+			agent(state, now_at(path), request)
 			if state.problem then
 				show(state, "bots")
 			end
