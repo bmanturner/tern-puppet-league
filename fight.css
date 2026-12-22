@@ -1,0 +1,51 @@
+/* The Fight screen. The scene's height is faceoff.HEIGHT and the bar's is in screens/fight.luau; inks are in art.css. */
+.fg { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 1200px; margin: 0 auto; }
+.fg-keys { margin-left: auto; }
+.fg-scene { position: relative; width: 100%; height: 236px; overflow: hidden; border-radius: var(--r-ctl); }
+.fg-names { position: absolute; left: 0; top: 8px; display: grid; grid-template-columns: 1fr 1fr; width: 100%; pointer-events: none; }
+.fg-who { padding: 0 12%; text-align: center; }
+.fg-title { font-size: 22px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.fg-left .fg-title, .fg-count.fg-left { color: var(--bb-you); }
+.fg-right .fg-title, .fg-count.fg-right { color: var(--bb-foe); }
+
+.fg-score { padding: 10px 16px 14px; background: var(--l1); }
+.fg-head { display: flex; gap: 12px; align-items: baseline; min-height: 20px; margin-bottom: 6px; }
+.fg-count { flex: 1 1 0; min-width: 60px; font-size: 14px; font-weight: 700; }
+.fg-count.fg-right { text-align: right; }
+.fg-old .fg-count { color: var(--t3); }
+.fg-old .fg-note { color: var(--ansi3); }
+.fg-note { text-align: center; }
+.fg-bar { width: 100%; height: 16px; }
+
+.fg-act { display: flex; gap: 10px; justify-content: center; }
+.fg-go, .fg-go:hover { width: 200px; padding: 10px; border-color: transparent; font-size: 15px; font-weight: 700; text-align: center; color: var(--tv-bg); background: var(--bb-you); }
+.fg-go:hover { filter: brightness(1.1); }
+.fg-test { width: 130px; padding: 10px; text-align: center; }
+
+.fg-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px 28px; }
+.fg-col { min-width: 0; }
+.fg-colhead { display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin-bottom: 6px; }
+.fg-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+.fg-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 0;
+  text-align: left;
+  background: var(--l1);
+  cursor: pointer;
+}
+.fg-tile:hover, .fg-tile:focus-visible { background: var(--l2); }
+.fg-on.fg-left, .fg-on.fg-left:hover { background: var(--bb-you-soft); }
+.fg-on.fg-right, .fg-on.fg-right:hover { background: var(--bb-foe-soft); }
+.fg-tile .hr-corner { display: none; }
+.fg-on .hr-corner { display: block; }
+.fg-on.fg-right .hr-corner { border-color: var(--bb-foe); }
+.fg-art { width: 86px; height: 26px; }
+.fg-line { display: flex; gap: 6px; align-items: baseline; justify-content: space-between; min-width: 0; }
+.fg-name { overflow: hidden; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.fg-on .fg-name { font-weight: 700; }
+.fg-line .sh-note, .fg-line .sh-bad { flex: none; font-size: 11px; }

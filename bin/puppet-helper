@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs the helper program built for this computer.
+helper="${0%/*}/puppet-helper-$(uname -s)-$(uname -m)"
+if [ ! -x "$helper" ]; then
+	echo "Puppet League has no helper program for this computer ($(uname -s) $(uname -m))" >&2
+	exit 1
+fi
+exec "$helper" "$@"

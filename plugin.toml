@@ -1,0 +1,41 @@
+schema = 1
+id = "tern-puppet-league"
+name = "Puppet League"
+version = "0.13.0"
+description = "Coach an AI agent as it scripts your team of three puppets, and watch them fight in a Tern pane."
+service = "host.luau"
+window = "window.luau"
+
+[ui.main]
+entry = "ui.luau"
+modules = [
+  "arena.luau",
+  "match/camera.luau",
+  "match/play.luau",
+  "art/art.luau",
+  "art/scenery.luau",
+  "art/road.luau",
+  "art/effects.luau",
+  "art/drill.luau",
+  "art/camp.luau",
+  "art/faceoff.luau",
+  "art/victory.luau",
+  "art/chart.luau",
+  "art/mountain.luau",
+  "art/film.luau",
+  "art/sprites.luau",
+  "screens/widgets.luau",
+  "screens/menu.luau",
+  "screens/puppets.luau",
+  "screens/fight.luau",
+  "screens/mybots.luau",
+  "screens/ladder.luau",
+  "screens/replays.luau",
+  "screens/matchscreen.luau",
+]
+styles = ["shell.css", "art.css", "arena.css", "menu.css", "puppets.css", "mybots.css", "fight.css", "result.css", "ladder.css", "replays.css"]
+
+[[blocks]]
+id = "arena"
+title = "Puppet League"
+palette = false

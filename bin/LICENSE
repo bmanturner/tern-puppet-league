@@ -1,0 +1,15 @@
+Puppet League helper program: every file in this folder
+Copyright (c) 2026 Brendan Turner. All rights reserved, except in the
+third-party parts listed in THIRD-PARTY-NOTICES.txt, which keep their own
+licenses.
+
+You may download, install, copy for your own use and run this program, free
+of charge, to play Puppet League and to write and test bots for it. You may
+fork the official repository on GitHub with this folder unchanged.
+You may not otherwise redistribute it, modify it, or reverse engineer,
+decompile or disassemble it or extract its contents, except where the law or
+a third-party license allows this despite these terms.
+
+THE PROGRAM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT
+SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM ITS USE.

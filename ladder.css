@@ -1,0 +1,31 @@
+/* The Ladder screen. The mountain's height is mountain.HEIGHT and the stage's mountain.STAGE; inks are in art.css. In a
+   narrow pane the opponent's card comes first: the lines wrap upwards. */
+.ld { display: flex; flex-wrap: wrap-reverse; gap: 10px 12px; align-items: flex-end; width: 100%; max-width: 1200px; margin: 0 auto; }
+.ld-gone { display: none; }
+.ld-scene { position: relative; flex: 3 1 420px; min-width: 0; height: 610px; overflow: hidden; border-radius: var(--r-ctl); }
+.ld-folk { cursor: pointer; }
+.ld-side { display: flex; flex: 2 1 340px; flex-direction: column; gap: 10px; min-width: 0; }
+
+.ld-card, .ld-who { background: var(--l1); }
+.ld-stage { position: relative; height: 150px; overflow: hidden; }
+.ld-layer { position: absolute; left: 50%; top: 0; width: 640px; height: 150px; margin-left: -320px; }
+.ld-about { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 14px; }
+.ld-line { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; }
+.ld-name { font-size: 20px; font-weight: 700; color: var(--bb-foe); }
+.ld-won .ld-name { color: var(--bb-you); }
+.ld-fact { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.ld-label { flex: none; min-width: 92px; }
+.ld-says { font-size: 12px; color: var(--t2); }
+.ld-pips { display: flex; gap: 4px; }
+.ld-pip { width: 20px; height: 10px; background: var(--bb-track); }
+.ld-hit { background: var(--bb-you); }
+.ld-old .ld-hit { background: var(--bb-you-ghost2); }
+.ld-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.ld-go, .ld-go:hover { flex: 1 1 160px; width: auto; }
+.ld-more { padding: 10px 14px; text-align: center; }
+
+.ld-who { padding: 6px 14px 14px; }
+.ld-who .fg-tile { background: var(--l2); }
+.ld-who .fg-on.fg-left { background: var(--bb-you-soft); }
+.ld-end { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.ld-end .sh-btn { flex: none; margin-left: auto; }

@@ -1,0 +1,37 @@
+/* A match's result, above the arena. The scene's and ladder's sizes are in art/victory.luau, the chart's height in
+   art/chart.luau; inks are in art.css. */
+.rs { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 1280px; margin: 0 auto; }
+.rs-keys { order: 1; margin-left: auto; }
+.rs-scene { position: relative; width: 100%; height: 196px; overflow: hidden; border-radius: var(--r-ctl); }
+.rs-line { position: absolute; left: 0; top: 62px; width: 100%; padding: 0 12px; font-size: 13px; font-weight: 600; text-align: center; }
+
+.rs-next { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; padding: 6px 12px 6px 14px; background: var(--l1); border-left: 3px solid var(--bb-you); }
+/* Outside the ladder there are only the buttons. */
+.rs-plain { display: flex; justify-content: center; }
+.rs-plain .rs-act { margin: 0; }
+.rs-lost { border-left-color: var(--bb-foe); }
+.rs-words { flex: 1 1 170px; min-width: 0; }
+.rs-title { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.rs-towers { flex: none; width: 272px; height: 48px; }
+.rs-act { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.rs-act .sh-btn { padding: 7px 16px; }
+.rs-act .rs-main, .rs-act .rs-main:hover { border-color: transparent; font-weight: 700; color: var(--tv-bg); background: var(--bb-you); }
+.rs-act .rs-main:hover { filter: brightness(1.1); }
+
+.rs-story { padding: 10px 14px 6px; background: var(--l1); }
+.rs-head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; margin-bottom: 8px; }
+.rs-note { margin-left: auto; }
+.rs-chart { position: relative; width: 100%; height: 136px; overflow: hidden; }
+
+.rs-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 10px 14px; }
+.rs-team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.rs-card { min-width: 0; padding: 6px 8px; background: var(--bb-you-soft); border-bottom: 2px solid var(--bb-you); }
+.rs-team-2 .rs-card { background: var(--bb-foe-soft); border-bottom: 2px dashed var(--bb-foe); }
+.rs-top { display: flex; gap: 8px; align-items: center; }
+.rs-pic { flex: none; width: 34px; height: 34px; }
+.rs-who { min-width: 0; }
+.rs-name { overflow: hidden; font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.rs-best { color: var(--ansi3); font-weight: 700; }
+.rs-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; text-align: center; }
+.rs-count { font-size: 15px; font-weight: 700; }
+.rs-what { overflow: hidden; font-size: 10px; color: var(--t3); text-overflow: ellipsis; white-space: nowrap; }

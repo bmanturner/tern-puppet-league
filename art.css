@@ -1,0 +1,50 @@
+/* The sprites' colours, for any screen that draws them: put this class on an ancestor of the canvas. */
+.bb-inks {
+  --bb-you: color-mix(in oklab, var(--ansi4) 50%, light-dark(#2070c8, #57a8f5));
+  --bb-foe: color-mix(in oklab, var(--ansi1) 50%, light-dark(#b85a00, #e8893a));
+  --bb-you-soft: rgb(from var(--bb-you) r g b/12%);
+  --bb-foe-soft: rgb(from var(--bb-foe) r g b/12%);
+  --bb-you-land: rgb(from var(--bb-you) r g b/9%);
+  --bb-foe-land: rgb(from var(--bb-foe) r g b/9%);
+  /* Sprite inks. Yours are pale steel, theirs dark iron: the teams part in greyscale too. */
+  --bb-line: color-mix(in oklab, light-dark(#20242d, #0a0c10) 85%, var(--ansi0));
+  --bb-you-dark: color-mix(in oklab, var(--bb-you) 68%, #10131a);
+  --bb-foe-dark: color-mix(in oklab, var(--bb-foe) 68%, #10131a);
+  --bb-you-steel: color-mix(in oklab, var(--bb-you) 12%, light-dark(#b4c0d0, #e9edf3));
+  --bb-you-steel2: color-mix(in oklab, var(--bb-you) 16%, light-dark(#8794a8, #a3acb9));
+  --bb-foe-steel: color-mix(in oklab, var(--bb-foe) 10%, light-dark(#5c5964, #6b6874));
+  --bb-foe-steel2: color-mix(in oklab, var(--bb-foe) 10%, light-dark(#3b3943, #47444f));
+  --bb-bright: light-dark(#ffffff, #f7f9fc);
+  --bb-blade: light-dark(#4b5362, #f2f5f9);
+  --bb-horn: light-dark(#4a4650, #e3dacb);
+  --bb-wood: color-mix(in oklab, var(--ansi3) 25%, #86664a);
+  --bb-skin: #e6b48e;
+  --bb-heal: color-mix(in oklab, var(--ansi2) 60%, light-dark(#1f9a55, #58d68d));
+  --bb-stone: color-mix(in oklab, var(--bg-3) 28%, light-dark(#a3a9b5, #8b92a0));
+  --bb-stone2: color-mix(in oklab, var(--bg-3) 28%, light-dark(#7c828f, #666c7a));
+  --bb-hole: color-mix(in oklab, var(--bb-line) 80%, var(--bb-stone2));
+  --bb-track: light-dark(#e4e7ec, #343943);
+  --bb-dust-lit: rgb(from color-mix(in oklab, var(--bg-3) 20%, light-dark(#dcdee3, #d5d9e1)) r g b/85%);
+  --bb-dust: rgb(from color-mix(in oklab, var(--bg-3) 30%, light-dark(#b4b9c3, #b9bec9)) r g b/75%);
+  --bb-dust-dim: rgb(from color-mix(in oklab, var(--bg-3) 35%, light-dark(#8f95a1, #a2a8b5)) r g b/65%);
+  --bb-you-ghost: rgb(from var(--bb-you) r g b/85%);
+  --bb-you-ghost2: rgb(from var(--bb-you) r g b/45%);
+  --bb-you-ghost3: rgb(from var(--bb-you) r g b/20%);
+  --bb-foe-ghost: rgb(from var(--bb-foe) r g b/85%);
+  --bb-foe-ghost2: rgb(from var(--bb-foe) r g b/45%);
+  --bb-foe-ghost3: rgb(from var(--bb-foe) r g b/20%);
+  --bb-lens: rgb(from var(--t1) r g b/9%);
+  --bb-grass: color-mix(in oklab, var(--t1) 13%, var(--bg-3));
+  --bb-tree: color-mix(in oklab, var(--t1) 7%, var(--bg-3));
+  --bb-tree2: color-mix(in oklab, var(--t1) 11%, var(--bg-3));
+  --bb-lane: color-mix(in oklab, var(--t1) 6%, transparent);
+  --bb-clear: rgb(0 0 0 / 0%); /* for regions that only take clicks */
+  --bb-you-rock: color-mix(in oklab, var(--bb-you) 15%, var(--bg-3));
+  --bb-you-lip: color-mix(in oklab, var(--bb-you) 34%, var(--bg-3));
+  --bb-foe-rock: color-mix(in oklab, var(--bb-foe) 15%, var(--bg-3));
+  --bb-foe-lip: color-mix(in oklab, var(--bb-foe) 36%, var(--bg-3));
+  --bb-dark-rock: color-mix(in oklab, var(--bb-foe) 4%, color-mix(in oklab, var(--t1) 5%, var(--bg-3)));
+  --bb-dark-lip: color-mix(in oklab, var(--bb-foe) 6%, color-mix(in oklab, var(--t1) 12%, var(--bg-3)));
+  --bb-star: light-dark(rgb(32 36 45 / 10%), rgb(247 249 252 / 26%));
+  --bb-unlit: color-mix(in oklab, var(--bb-foe) 14%, color-mix(in oklab, var(--t1) 14%, var(--bg-3)));
+}

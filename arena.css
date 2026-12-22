@@ -1,0 +1,55 @@
+/* The arena's layout. Its inks are in art.css; heights and card sizes are repeated in arena.luau. */
+.bb-arena { position: relative; width: 100%; height: 393px; min-width: 630px; max-width: 1280px; margin: 0 auto; overflow: hidden; color: var(--t1); background: var(--bg-3); }
+.bb-probe { position: absolute; inset: 0; overflow: scroll; visibility: hidden; pointer-events: none; }
+.bb-probe2 { width: 300%; height: 300%; }
+.bb-off { display: none; }
+.bb-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.bb-stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+.bb-ground { position: absolute; left: 0; top: 0; width: 2400px; height: 100%; }
+
+.bb-name { position: absolute; top: 7px; display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 650; line-height: 18px; white-space: nowrap; }
+.bb-name-1 { left: 12px; }
+.bb-name-2 { right: 12px; flex-direction: row-reverse; }
+.bb-name-1 .bb-who { color: var(--bb-you); }
+.bb-name-2 .bb-who { color: var(--bb-foe); }
+.bb-tag { padding: 0 6px; font-size: 11px; font-weight: 750; line-height: 16px; letter-spacing: .04em; }
+.bb-name-1 .bb-tag { color: var(--tv-bg); background: var(--bb-you); }
+.bb-name-2 .bb-tag { color: var(--bb-foe); border: 1px dashed var(--bb-foe); line-height: 14px; }
+.bb-who { overflow: hidden; text-overflow: ellipsis; max-width: 145px; }
+.bb-verdict { position: absolute; top: 31px; left: 0; right: 0; text-align: center; font-size: 12px; line-height: 15px; font-weight: 600; color: var(--t2); }
+.bb-verdict.bb-you { color: var(--bb-you); }
+.bb-verdict.bb-foe { color: var(--bb-foe); }
+/* A banner is in the ink of the side it is good for: yours filled, theirs outlined. */
+.bb-banner { position: absolute; top: 31px; left: 0; right: 0; display: flex; justify-content: center; }
+.bb-banner span { padding: 3px 12px; font-size: 14px; font-weight: 650; line-height: 20px; border: 2px solid transparent; opacity: 0; transition: opacity 200ms ease-out; }
+.bb-banner span.bb-on { opacity: 1; }
+.bb-banner .bb-by1 { background: var(--bb-you); border-color: var(--bb-you); color: var(--tv-bg); }
+.bb-banner .bb-by2 { background: var(--bg-3); border: 2px dashed var(--bb-foe); color: var(--bb-foe); }
+.bb-banner .bb-big { font-size: 18px; line-height: 26px; }
+
+.bb-mode { position: absolute; left: 12px; top: 56px; padding: 1px 7px; font-size: 11px; line-height: 16px; color: var(--t2); background: var(--bg-3); border: 1px solid var(--l3); border-radius: var(--r-ctl); cursor: pointer; }
+.bb-mode:hover { color: var(--t1); }
+
+.bb-cards { position: absolute; left: 12px; right: 12px; bottom: 6px; display: flex; gap: 6px; }
+.bb-card { position: relative; flex: 1; height: 56px; }
+.bb-card-1 { background: var(--bb-you-soft); border-bottom: 2px solid var(--bb-you); }
+.bb-card-2 { border-bottom: 2px dashed var(--bb-foe); background: var(--bb-foe-soft); }
+.bb-gap { width: 14px; }
+.bb-pic { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.bb-line1 { position: absolute; top: 5px; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--t1); }
+.bb-card-1 .bb-line1 { left: 46px; }
+.bb-card-2 .bb-line1 { right: 46px; }
+.bb-card .bb-line2 { top: 20px; }
+.bb-line3 { top: 37px; font-size: 11px; font-weight: 500; color: var(--t2); }
+.bb-dead .bb-line1 { color: var(--t2); }
+.bb-dead .bb-line2 { color: var(--t1); }
+
+.bb-narrow .bb-cards { left: 6px; right: 6px; gap: 4px; }
+.bb-narrow .bb-gap { width: 6px; }
+.bb-narrow .bb-line1 { font-size: 11px; }
+.bb-narrow .bb-card-1 .bb-line1 { left: 34px; }
+.bb-narrow .bb-card-2 .bb-line1 { right: 34px; }
+.bb-narrow .bb-mode { left: 6px; }
+.bb-narrow .bb-banner { top: 50px; }
+/* Clear of the health bars, which reach further in here. */
+.bb-lane .bb-banner { top: 54px; }

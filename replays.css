@@ -1,0 +1,50 @@
+/* The Replays screen. The big screen's height is film.HEIGHT, a strip's size film.STRIP; the chart is the result's
+   (result.css). Inks are in art.css. */
+.rp-outer { width: 100%; max-width: 1200px; margin: 0 auto; }
+.rp { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rp-probe { inset: 0 0 auto 0; height: 10px; }
+.rp-big { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rp-film { position: relative; height: 196px; overflow: hidden; }
+.rp-left, .rp-right { position: absolute; top: 18px; padding: 3px 9px 5px; border-radius: var(--r-ctl); background: color-mix(in oklab, var(--bg-3) 90%, transparent); display: flex; flex-direction: column; gap: 1px; max-width: 56%; pointer-events: none; }
+.rp-left { left: 8px; }
+.rp-right { right: 8px; max-width: 40%; text-align: right; }
+.rp-names { display: flex; gap: 7px; align-items: baseline; font-size: 17px; font-weight: 700; }
+.rp-you { color: var(--bb-you); }
+.rp-foe { color: var(--bb-foe); }
+.rp-clock { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rp-small { font-size: 12px; }
+.rp-mark { cursor: pointer; }
+.rp-act { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.rp-go, .rp-go:hover { width: 230px; }
+.rp-more { padding: 9px 22px; }
+.rp-hint { flex: 1 1 260px; min-width: 0; margin-left: 6px; }
+.rp-on, .rp-on:hover { border-color: var(--bb-you); background: var(--bb-you-soft); }
+
+.rp-rows { display: flex; flex-direction: column; gap: 4px; max-height: 420px; overflow-x: hidden; overflow-y: auto; }
+.rp-row { position: relative; display: flex; flex: none; gap: 14px; align-items: center; width: 100%; height: 46px; padding: 0 14px 0 12px; border: 0; border-left: 3px solid var(--t3); text-align: left; background: var(--l1); cursor: pointer; }
+.rp-row:hover, .rp-row:focus-visible { background: var(--l2); }
+.rp-row.fg-on, .rp-row.fg-on:hover { background: var(--bb-you-soft); }
+.rp-row .hr-corner { display: none; }
+.rp-row.fg-on .hr-corner { display: block; }
+.rp-won1 { border-left-color: var(--bb-you); }
+.rp-won2 { border-left-color: var(--bb-foe); }
+.rp-who { display: flex; flex: 1 1 0; gap: 8px; align-items: center; min-width: 0; }
+.rp-team { flex: none; width: 82px; height: 26px; }
+.rp-name { flex: 1 1 0; min-width: 0; overflow: hidden; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.rp-second { text-align: right; }
+.rp-strip { flex: none; width: 300px; height: 38px; }
+.rp-end { display: flex; flex: none; flex-direction: column; width: 118px; min-width: 0; }
+.rp-result, .rp-cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-result { font-size: 13px; font-weight: 700; }
+.rp-won1 .rp-result { color: var(--bb-you); }
+.rp-won2 .rp-result { color: var(--bb-foe); }
+.rp-cut { font-size: 11px; }
+.rp-long { flex: none; width: 32px; font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+.rp-age { flex: none; width: 66px; text-align: right; }
+
+/* In a narrow pane a row has two lines: who played, and below it the strip and the result. */
+.rp-narrow .rp-row { flex-wrap: wrap; gap: 0 12px; height: 86px; align-content: center; }
+.rp-narrow .rp-who { flex-basis: 100%; }
+.rp-narrow .rp-strip { flex: 0 1 300px; min-width: 0; overflow: hidden; }
+.rp-narrow .rp-end { flex: 1 1 0; width: auto; }
+.rp-narrow .rp-age { display: none; }

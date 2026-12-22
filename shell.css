@@ -1,0 +1,72 @@
+.sh-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 8px;
+  color: var(--t1);
+  background: var(--bg-3);
+  outline: none;
+}
+.sh-body { flex: 1; min-height: 0; overflow: auto; }
+.sh-screen { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sh-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: none; }
+.sh-clock { display: none; }
+.sh-title { font-size: 16px; font-weight: 600; }
+.sh-big { font-size: 24px; padding: 8px 0; }
+.sh-line { font-size: 13px; }
+.sh-note { font-size: 12px; color: var(--t3); overflow-wrap: anywhere; }
+.sh-foot { flex: none; }
+.sh-foot:empty { display: none; }
+.sh-name { font-size: 13px; font-weight: 600; }
+.sh-good { font-size: 12px; color: var(--ok); }
+.sh-bad { font-size: 12px; color: var(--bad); overflow-wrap: anywhere; }
+
+.sh-btn {
+  padding: 3px 10px;
+  border: 1px solid var(--l3);
+  border-radius: var(--r-ctl);
+  background: var(--l1);
+  font-size: 13px;
+  cursor: pointer;
+}
+.sh-btn:hover { background: var(--l2); }
+.sh-main { font-weight: 600; color: #fff; background: var(--accent-fill); }
+.sh-main:hover { background: var(--accent-fill); filter: brightness(1.1); }
+.sh-field {
+  width: 220px;
+  padding: 3px 8px;
+  border: 1px solid var(--l3);
+  border-radius: var(--r-ctl);
+  color: var(--t1);
+  background: var(--bg-4);
+  font-size: 13px;
+}
+.sh-field:focus { border-color: var(--accent); outline: none; }
+
+.sh-list { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sh-item, .sh-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--l2);
+  border-radius: var(--r-ctl);
+  background: var(--l1);
+  text-align: left;
+}
+.sh-item { max-width: 560px; padding: 10px 12px; cursor: pointer; }
+.sh-item:hover { background: var(--l2); }
+.sh-row { padding: 5px 10px; }
+button.sh-row { cursor: pointer; }
+button.sh-row:hover { background: var(--l2); }
+.sh-end { display: flex; gap: 6px; align-items: center; margin-left: auto; flex: none; }
+
+/* After every control: the chosen one, and one that does nothing now. */
+.sh-on, .sh-on:hover { border-color: var(--accent); background: var(--l3); }
+.sh-off, .sh-off:hover, button.sh-off:hover { opacity: 0.5; cursor: default; }
+.sh-main.sh-off, .sh-main.sh-off:hover { color: var(--t1); background: var(--l1); filter: none; }
+
+.sh-slot { flex: none; }
+.sh-arena { display: flex; flex-direction: column; gap: 8px; flex: none; overflow-x: auto; }
+.sh-errors { font-size: 12px; color: var(--bad); white-space: pre-line; }

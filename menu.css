@@ -1,0 +1,47 @@
+/* The menu's layout. The scene's height is road.HEIGHT; its inks are in art.css. */
+.mn { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 1200px; margin: 0 auto; }
+.mn-scene { position: relative; width: 100%; height: 290px; min-width: 480px; overflow: hidden; border-radius: var(--r-ctl); }
+.mn-folk[data-hit="next"] { cursor: pointer; }
+.mn-words { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.mn-title { font-size: 14px; font-weight: 600; }
+
+.mn-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-left: 3px solid var(--bb-foe);
+  background: var(--l1);
+}
+.mn-next .mn-words { min-width: 200px; }
+.mn-go {
+  margin-left: auto;
+  padding: 8px 16px 8px 22px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tv-bg);
+  background: var(--bb-you);
+  cursor: pointer;
+}
+.mn-go:hover { filter: brightness(1.1); }
+.mn-hint { margin-left: 8px; font-size: 11px; font-weight: 500; opacity: 0.65; }
+
+.mn-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 8px; }
+.mn-tile {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 22px 12px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  text-align: left;
+  background: var(--l1);
+  cursor: pointer;
+}
+.mn-tile:hover, .mn-tile:focus-visible { border-bottom-color: var(--bb-you); background: var(--l2); }
+.mn-art { flex: none; width: 89px; height: 43px; }
+.mn-key { position: absolute; top: 5px; right: 8px; font-size: 11px; color: var(--t3); }
