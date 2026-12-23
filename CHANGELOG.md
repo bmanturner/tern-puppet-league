@@ -2,6 +2,11 @@
 
 What changed for players in each release. Update with `tern plugin install github.com/bmanturner/tern-puppet-league --force`.
 
+## 0.13.2
+
+- Starting a match no longer sometimes replaces the arena with "unknown UI key".
+- The README explains what the helper program does.
+
 ## 0.13.1
 
 - **Open arena** opens the arena below the current pane instead of beside it.

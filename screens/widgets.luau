@@ -40,6 +40,20 @@ function widgets.clock(ui, parent)
 	return key
 end
 
+-- How many times the shell has replaced the screen.
+widgets.shown = 0
+
+-- `fn` for a timer of the screen that is up now; it does nothing once another screen took its place. Tern collects all
+-- timers that are due and then runs them, so one whose node an earlier one removed still runs, and would draw on it.
+function widgets.live(fn)
+	local made = widgets.shown
+	return function(ui)
+		if widgets.shown == made then
+			fn(ui)
+		end
+	end
+end
+
 -- The new width that a probe's event reports, or nil when it is no news. While screens change places the probe can
 -- report zero, and pictures cannot be drawn in no room: below `least` px they are cut off instead.
 function widgets.width(ev, known, least)

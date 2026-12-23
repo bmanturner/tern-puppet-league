@@ -75,6 +75,15 @@ Iron Wall/
 A single `.luau` file in `bots` also works as a bot, named after the file. **Open agent** uses your Tern default agent (**Settings › Agents › Default**).
 </details>
 
+## What the helper program does
+
+The game comes with a small program, `bin/puppet-helper`, one build for each kind of computer. It runs the matches and the bots, because a Tern pane can't.
+
+- **Its source is closed to keep the ladder fair.** The ladder bots are inside it. If your agent could read their code, it could write a bot just to beat them, and climbing the ladder would mean nothing. That's also why the program blocks debuggers. Everything else in this repository is open to read.
+- **It keeps to the game's data folder.** Your bots, replays, logs and ladder progress are saved there. Bots can't reach your files or the network.
+
+`tern plugin remove tern-puppet-league` uninstalls the game.
+
 ## License
 
 The game files are MIT ([LICENSE](LICENSE)). The helper program in `bin/` has [its own terms](bin/LICENSE): free to use, source not published. Third-party notices are in [bin/THIRD-PARTY-NOTICES.txt](bin/THIRD-PARTY-NOTICES.txt).

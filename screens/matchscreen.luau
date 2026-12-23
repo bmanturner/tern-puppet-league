@@ -155,12 +155,12 @@ local function draw_result(ui)
 	build(ui)
 	ui.bind("sh.r.probe", "scroll")
 	local ticking = w.clock(ui, "sh.r")
-	ui.after(16, function(ui)
+	ui.after(16, w.live(function(ui)
 		probe(ui)
 		ui.focus(`sh.r.button{#result.buttons}`) -- so that Enter goes on
-	end, ticking)
-	ui.every(500, probe, ticking)
-	ui.every(TICK, step, ticking)
+	end), ticking)
+	ui.every(500, w.live(probe), ticking)
+	ui.every(TICK, w.live(step), ticking)
 end
 
 -- True when buttons were taken away, so the focus may need a new place.
@@ -178,7 +178,7 @@ function screen.update(ui, m)
 			-- The arena may still be showing how the match ended.
 			local delay = arena.result_delay_ms or 0
 			if delay > 0 then
-				ui.after(delay, draw_result, w.clock(ui, "sh.m.result"))
+				ui.after(delay, w.live(draw_result), w.clock(ui, "sh.m.result"))
 			else
 				draw_result(ui)
 			end

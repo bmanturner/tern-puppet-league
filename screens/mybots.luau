@@ -294,7 +294,7 @@ function screen.render(ui, parent, view)
 	w.el(ui, "sh.problem", parent, "div", "sh-bad mb-problem", view.problem or "")
 	w.el(ui, "sh.list", parent, "div", "mb-list")
 	draw_rows(ui)
-	ui.every(TICK, step, w.clock(ui, "sh.list"))
+	ui.every(TICK, w.live(step), w.clock(ui, "sh.list"))
 end
 
 -- Returns whether the pane should put the focus back: a rebuilt button may have held it.

@@ -209,9 +209,9 @@ return {
 		draw_choice(ui)
 		ui.bind("sh.probe", "scroll")
 		local ticking = w.clock(ui, "sh.scene")
-		ui.after(16, probe, ticking)
-		ui.every(500, probe, ticking)
-		ui.every(TICK, step, ticking)
+		ui.after(16, w.live(probe), ticking)
+		ui.every(500, w.live(probe), ticking)
+		ui.every(TICK, w.live(step), ticking)
 	end,
 
 	-- The event was this screen's own when this returns true.

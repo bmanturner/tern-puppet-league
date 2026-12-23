@@ -1165,9 +1165,9 @@ function arena.mount(ui, parent, model)
 	arena.update(ui, model)
 	ui.bind("arena.probe", "scroll")
 	local ticking = widgets.clock(ui, "arena")
-	ui.after(16, probe, ticking)
-	ui.every(500, probe, ticking)
-	ui.every(TICK, step, ticking)
+	ui.after(16, widgets.live(probe), ticking)
+	ui.every(500, widgets.live(probe), ticking)
+	ui.every(TICK, widgets.live(step), ticking)
 end
 
 -- True when the event was the arena's own.

@@ -145,9 +145,9 @@ return {
 		end
 		ui.bind("sh.probe", "scroll")
 		local ticking = w.clock(ui, "sh.scene")
-		ui.after(16, probe, ticking)
-		ui.every(500, probe, ticking)
-		ui.every(TICK, step, ticking)
+		ui.after(16, w.live(probe), ticking)
+		ui.every(500, w.live(probe), ticking)
+		ui.every(TICK, w.live(step), ticking)
 	end,
 
 	-- The event was the menu's own when this returns true; what it asks for goes out from here.

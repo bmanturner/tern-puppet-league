@@ -71,6 +71,7 @@ local function show(ui, m)
 		end
 		screen = m.screen
 	end
+	w.shown += 1
 	ui.remove("sh.screen")
 	table.clear(w.actions)
 	w.el(ui, "sh.screen", "sh.body", "div", "sh-screen")

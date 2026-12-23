@@ -255,9 +255,9 @@ local function make_all(ui, view)
 
 	ui.bind("sh.probe", "scroll")
 	local ticking = w.clock(ui, "sh.all")
-	ui.after(16, probe, ticking)
-	ui.every(500, probe, ticking)
-	ui.every(40, make_rows, ticking)
+	ui.after(16, w.live(probe), ticking)
+	ui.every(500, w.live(probe), ticking)
+	ui.every(40, w.live(make_rows), ticking)
 end
 
 local screen = {}
