@@ -4,7 +4,7 @@
 puppets = { "tank", "ranger", "assassin" }
 
 -- Walking home and healing takes longer than coming back from the dead, so nobody leaves an attack.
-local REST_BELOW, REST_UNTIL = 0.4, 0.8
+local REST_BELOW, REST_UNTIL = 0.15, 0.4
 local BRAVE, SCARED = 1, 0.5 -- strength ratio that starts an attack, and below which it stops
 local CHASE = 60 -- turns a puppet may cost; dearer ones are left alone for the tower
 local LAST = 0.7 -- share of its expected life a team may plan for a siege

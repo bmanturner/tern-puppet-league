@@ -184,9 +184,9 @@ function tick(game)
 	local guest = home:nearest(game.enemy_puppets)
 	local invaded = guest and guest:distance(home) < 600
 	for _, puppet in game.puppets do
-		if puppet.hp < puppet.max_hp * 0.3 then
+		if puppet.hp < puppet.max_hp * 0.1 then
 			resting[puppet.id] = true
-		elseif puppet.hp > puppet.max_hp * (if invaded then 0.5 else 0.85) then
+		elseif puppet.hp > puppet.max_hp * (if invaded then 0.3 else 0.4) then
 			resting[puppet.id] = nil
 		end
 		local target = choose_target(game, puppet, prey, siege)

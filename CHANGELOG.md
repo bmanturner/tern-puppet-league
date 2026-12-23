@@ -2,6 +2,10 @@
 
 What changed for players in each release. Update with `tern plugin install github.com/bmanturner/tern-puppet-league --force`.
 
+## 0.13.3
+
+- The practice teams `siege`, `raider` and `battering_ram` are weaker, so a copy of one no longer gets halfway up the ladder. Your ladder progress stays; test scores fade until you test again.
+
 ## 0.13.2
 
 - Starting a match no longer sometimes replaces the arena with "unknown UI key".

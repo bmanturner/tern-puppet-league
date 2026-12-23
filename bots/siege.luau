@@ -164,9 +164,9 @@ function tick(game)
 		bold = edge > (if bold then 0.9 else 1.2)
 	end
 	for _, puppet in game.puppets do
-		if puppet.hp < 0.22 * puppet.max_hp then
+		if puppet.hp < 0.1 * puppet.max_hp then
 			resting[puppet.id] = true
-		elseif puppet.hp > 0.75 * puppet.max_hp then
+		elseif puppet.hp > 0.4 * puppet.max_hp then
 			resting[puppet.id] = nil
 		end
 		if use_ability(game, puppet) then
